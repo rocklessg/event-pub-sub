@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EventManager.csproj" />
+  <Project Path="EventManager.Tests/EventManager.Tests.csproj" />
+</Solution>
