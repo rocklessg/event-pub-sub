@@ -9,16 +9,6 @@ dotnet run --project .\EventManager.csproj
 dotnet test .\EventManager.slnx
 ```
 
-## Assessment demo
-
-1. Create broker + publisher  
-2. Publish messages 1–5 (no subscribers yet)  
-3. Subscriber 1 subscribes → replays 1–5  
-4. Publish messages 6–10 → Subscriber 1 receives live  
-5. Subscriber 2 subscribes → replays all 10  
-
-**Expected:** 20 log lines (10 per subscriber).
-
 ## Design highlights
 
 | Concern | Approach |
@@ -34,10 +24,3 @@ dotnet test .\EventManager.slnx
 | Unsubscribe | Supported; cursor preserved for later re-subscribe |
 | Concurrency | Broker + subscriber locks; handlers run outside locks |
 
-## Extension points (for the interview call)
-
-- **Topics / channels** — map topic → broker or filter at subscribe time  
-- **Async / background workers** — queue deliveries onto a channel or `Task`  
-- **Ack / retry** — wrap handler and only advance cursor after success  
-- **Retention** — compact history using `min(subscriber cursors)`  
-- **Pull API** — expose `TryRead` using the same cursor model  
